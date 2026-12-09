@@ -98,7 +98,8 @@ const CONFIG = {
   repo: "",             // 예: "photo-album"
   branch: "",           // 비워두면 기본 브랜치 사용
   root: "photos",       // 사진을 넣는 최상위 폴더
-  title: "Photo Album"
+  title: "Photo Album",
+  autoRefresh: 30       // 새 사진 자동 확인 간격(초). 0 이면 끔
 };
 /* ================== */
 
@@ -130,7 +131,8 @@ async function gh(url) {
 
 function makeNode(name, path) { return { name, path, dirs: {}, files: [] }; }
 
-function buildTree(entries, owner, repo, branch) {
+// base: 사진 주소 앞부분 ("" 이면 이 사이트에서 직접, 아니면 raw.githubusercontent 주소)
+function buildTree(entries, base) {
   const root = makeNode(CONFIG.title, CONFIG.root);
   const prefix = CONFIG.root ? CONFIG.root.replace(/\/$/, "") + "/" : "";
   for (const e of entries) {
@@ -144,7 +146,7 @@ function buildTree(entries, owner, repo, branch) {
       node = node.dirs[p] || (node.dirs[p] = makeNode(p, acc));
     }
     const enc = e.path.split("/").map(encodeURIComponent).join("/");
-    node.files.push({ name: file, path: e.path, url: `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/${enc}` });
+    node.files.push({ name: file, path: e.path, url: base + enc });
   }
   (function finish(n) {
     n.files.sort((a, b) => a.name.localeCompare(b.name, "ko", { numeric: true }));
@@ -279,29 +281,60 @@ $("#menuBtn").onclick = () => $("#tree").classList.toggle("open");
 $("#refresh").onclick = () => load();
 window.addEventListener("popstate", () => { const n = findNode(decodeURIComponent(location.hash.slice(1))); if (n) go(n, false); });
 
-async function load() {
-  document.title = CONFIG.title; $("#title").textContent = CONFIG.title;
-  const { owner, repo } = detectRepo();
-  if (!owner || !repo) {
-    $("#main").innerHTML = `<div class="err">저장소 정보를 찾지 못했어요. <code>index.html</code> 위쪽 <code>CONFIG</code> 에 <code>owner</code> 와 <code>repo</code> 를 적어 주세요.</div>`;
-    return;
-  }
-  $("#status").textContent = "불러오는 중…";
+let lastSig = "", loading = false;
+
+// 사진 목록 가져오기
+// 1) 이 사이트의 photos.json (GitHub Actions가 사진 올릴 때마다 자동으로 만들어 줘요. 조회 한도 없음)
+// 2) 없으면 GitHub API 로 직접 (시간당 60회 한도)
+async function fetchList() {
   try {
-    const branch = CONFIG.branch || (await gh(`https://api.github.com/repos/${owner}/${repo}`)).default_branch;
-    const t = await gh(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1&t=${Date.now()}`);
-    const prevPath = current ? current.path : decodeURIComponent(location.hash.slice(1));
-    ROOT = buildTree(t.tree, owner, repo, branch);
-    current = findNode(prevPath) || ROOT;
-    renderTree(); renderMain();
-    $("#status").textContent = `${owner}/${repo} · 사진 ${ROOT.total}장 · ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 갱신`;
+    const r = await fetch("photos.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      const files = await r.json();
+      if (Array.isArray(files)) return { base: "", entries: files.map((path) => ({ type: "blob", path })) };
+    }
+  } catch (e) {}
+  const { owner, repo } = detectRepo();
+  if (!owner || !repo) throw Object.assign(new Error("noRepo"), { noRepo: true });
+  const branch = CONFIG.branch || (await gh(`https://api.github.com/repos/${owner}/${repo}`)).default_branch;
+  const t = await gh(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1&t=${Date.now()}`);
+  return { base: `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/`, entries: t.tree, api: true };
+}
+
+let usingApi = false;
+async function load(silent = false) {
+  if (loading) return; loading = true;
+  document.title = CONFIG.title; $("#title").textContent = CONFIG.title;
+  if (!silent) $("#status").textContent = "불러오는 중…";
+  try {
+    const { base, entries, api } = await fetchList();
+    usingApi = !!api;
+    const sig = entries.filter((e) => e.type === "blob").map((e) => e.path).join("|");
+    if (!silent || sig !== lastSig) {
+      lastSig = sig;
+      const prevPath = current ? current.path : decodeURIComponent(location.hash.slice(1));
+      ROOT = buildTree(entries, base);
+      current = findNode(prevPath) || ROOT;
+      renderTree(); renderMain();
+    }
+    $("#status").textContent = `사진 ${ROOT.total}장 · ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 갱신`;
   } catch (e) {
+    if (silent) return;
     $("#status").textContent = "";
-    $("#main").innerHTML = `<div class="err"></div>`;
-    $("#main .err").textContent = e.message;
-  }
+    if (e.noRepo) {
+      $("#main").innerHTML = `<div class="err">저장소 정보를 찾지 못했어요. <code>index.html</code> 위쪽 <code>CONFIG</code> 에 <code>owner</code> 와 <code>repo</code> 를 적어 주세요.</div>`;
+    } else {
+      $("#main").innerHTML = `<div class="err"></div>`;
+      $("#main .err").textContent = e.message;
+    }
+  } finally { loading = false; }
 }
 load();
+
+// 새 사진 자동 반영: 화면이 보이고 사진 크게 보기 중이 아닐 때만 (GitHub API 모드에선 한도 때문에 끔)
+if (CONFIG.autoRefresh > 0) setInterval(() => {
+  if (!usingApi && document.visibilityState === "visible" && !$("#lb").classList.contains("on")) load(true);
+}, CONFIG.autoRefresh * 1000);
 </script>
 </body>
 </html>
