@@ -2,85 +2,183 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Album</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>2026 송년회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf9f7; --panel: #ffffff; --line: #e8e5e0; --text: #222; --muted: #8a857d;
-    --accent: #c2410c; --hover: #f3f0eb; --sel: #fdeee6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161514; --panel: #1e1d1b; --line: #2e2c29; --text: #eee; --muted: #8f8a82; --accent: #fb923c; --hover: #262422; --sel: #3a2618; }
+    --bg: #0b1020; --text: #f3efe6; --muted: #a9a6b8; --line: rgba(255,255,255,.09);
+    --glass: rgba(16,21,42,.72); --hover: rgba(255,255,255,.06);
+    --gold: #e8c27a; --gold-hi: #fbe7b8; --gold-lo: #b8893e; --wine: #7a1f35;
+    --paper: #fbf8f1; --ink: #3a3145;
+    --serif: "Gowun Batang", "Apple SD Gothic Neo", serif;
+    --hand: "Nanum Pen Script", cursive;
+    --bar: 54px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); }
-  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 17px; margin: 0; font-weight: 700; }
-  #menuBtn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 15px; cursor: pointer; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background:
+      radial-gradient(1100px 560px at 50% -12%, rgba(122,31,53,.62), transparent 62%),
+      radial-gradient(700px 420px at 92% 6%, rgba(232,194,122,.13), transparent 60%),
+      radial-gradient(600px 400px at 4% 30%, rgba(60,80,170,.16), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  button { font: inherit; }
+
+  /* 눈 내리는 효과 */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .7; filter: blur(.4px);
+    animation: fall linear infinite; }
+  .flake.star { background: var(--gold-hi); box-shadow: 0 0 6px var(--gold); }
+  @keyframes fall { to { transform: translate3d(var(--dx), 108vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+
+  /* 상단 바 */
+  .bar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: center; gap: 10px;
+    padding: 0 18px; background: rgba(11,16,32,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--gold-hi); cursor: pointer; white-space: nowrap; }
+  .brand::before { content: "✦"; color: var(--gold); margin-right: 7px; font-size: 13px; }
   #status { margin-left: auto; font-size: 12px; color: var(--muted); }
-  #refresh { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
-  .layout { display: flex; min-height: calc(100vh - 53px); }
-  nav { width: 270px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--line); padding: 10px 8px; overflow-y: auto; position: sticky; top: 53px; height: calc(100vh - 53px); }
+  .icon-btn { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 999px;
+    height: 34px; min-width: 34px; padding: 0 11px; cursor: pointer; font-size: 14px; }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold-hi); }
+  #menuBtn { display: none; }
+
+  /* 히어로 */
+  .hero { position: relative; z-index: 1; text-align: center; padding: 54px 20px 30px; }
+  .eyebrow { font-size: 12px; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; }
+  .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 6.4vw, 64px); line-height: 1.15; margin: 14px 0 10px;
+    background: linear-gradient(180deg, var(--gold-hi) 10%, var(--gold) 55%, var(--gold-lo) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 40px rgba(232,194,122,.18); }
+  .hero p { margin: 0; font-family: var(--serif); color: #d8d3e3; font-size: clamp(15px, 2vw, 18px); }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 0; color: var(--gold); font-size: 13px; }
+  .ornament::before, .ornament::after { content: ""; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .ornament::after { transform: scaleX(-1); }
+  #heroCount { color: var(--gold-hi); }
+
+  /* 본문 배치 */
+  .layout { position: relative; z-index: 1; display: flex; gap: 22px; max-width: 1440px; margin: 0 auto; padding: 0 22px 40px; }
+  nav { width: 250px; flex-shrink: 0; align-self: flex-start; position: sticky; top: calc(var(--bar) + 16px);
+    max-height: calc(100vh - var(--bar) - 32px); overflow-y: auto; padding: 10px 8px;
+    background: var(--glass); border: 1px solid var(--line); border-radius: 16px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .node { user-select: none; }
-  .row { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 14px; }
+  .row { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 14px; color: #ddd8e8; }
   .row:hover { background: var(--hover); }
-  .row.sel { background: var(--sel); color: var(--accent); font-weight: 600; }
-  .caret { width: 16px; text-align: center; color: var(--muted); font-size: 10px; transition: transform .15s; flex-shrink: 0; }
+  .row.sel { background: linear-gradient(90deg, rgba(232,194,122,.2), rgba(232,194,122,.05)); color: var(--gold-hi); font-weight: 600; }
+  .caret { width: 14px; text-align: center; color: var(--muted); font-size: 9px; transition: transform .15s; flex-shrink: 0; }
   .caret.open { transform: rotate(90deg); }
-  .caret.empty { visibility: hidden; }
+  .caret.leaf { visibility: hidden; }
+  .ico { width: 16px; text-align: center; color: var(--gold); font-size: 12px; }
   .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .count { font-size: 11px; color: var(--muted); }
-  .children { margin-left: 14px; border-left: 1px solid var(--line); padding-left: 4px; }
+  .count { font-size: 11px; color: var(--muted); background: rgba(255,255,255,.06); border-radius: 999px; padding: 1px 8px; }
+  .children { margin-left: 13px; border-left: 1px solid var(--line); padding-left: 4px; }
   .children.closed { display: none; }
-  main { flex: 1; padding: 20px 24px 60px; min-width: 0; }
-  .crumbs { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+  main { flex: 1; min-width: 0; }
+  .crumbs { font-size: 13px; color: var(--muted); margin: 6px 0 6px; }
   .crumbs a { color: var(--muted); text-decoration: none; cursor: pointer; }
-  .crumbs a:hover { color: var(--accent); }
-  h2 { margin: 0 0 4px; font-size: 22px; }
-  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .sub label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
-  .folders { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-  .fcard { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 14px; }
-  .fcard:hover { border-color: var(--accent); }
-  .fcard img, .fcard .ph { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--hover); display: flex; align-items: center; justify-content: center; }
-  .fcard small { display: block; color: var(--muted); font-size: 11px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
-  .grid figure { margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--hover); cursor: zoom-in; position: relative; }
-  .grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; display: block; }
-  .grid figure:hover img { transform: scale(1.04); }
-  .grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; font-size: 11px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); opacity: 0; transition: opacity .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .grid figure:hover figcaption { opacity: 1; }
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; line-height: 1.7; }
-  .err { background: var(--sel); border: 1px solid var(--accent); border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
-  .err code { background: var(--hover); padding: 1px 5px; border-radius: 4px; }
-  #lb { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 100; }
+  .crumbs a:hover { color: var(--gold-hi); }
+  h2 { font-family: var(--serif); font-weight: 700; margin: 0 0 6px; font-size: 26px; color: #fff; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .sub label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .sub input { accent-color: var(--gold); }
+
+  /* 폴더 카드 */
+  .folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 30px; }
+  .fcard { display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--glass); border: 1px solid var(--line);
+    border-radius: 14px; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .fcard:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .fcard img, .fcard .ph { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; background: rgba(255,255,255,.06);
+    display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+  .fcard .nm { font-family: var(--serif); font-weight: 700; font-size: 15px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fcard small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .fcard > div { min-width: 0; }
+
+  /* 폴라로이드 사진 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 34px 26px; padding: 6px 6px 20px; }
+  .grid figure { position: relative; margin: 0; background: var(--paper); padding: 10px 10px 0; border-radius: 3px; cursor: zoom-in;
+    box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+    transform: rotate(var(--r, 0deg)); transition: transform .25s ease, box-shadow .25s ease; }
+  .grid figure::before { content: ""; position: absolute; top: -9px; left: 50%; width: 74px; height: 20px; transform: translateX(-50%) rotate(-2deg);
+    background: rgba(246,231,190,.55); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .grid figure:hover { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 22px 40px rgba(0,0,0,.55); z-index: 2; }
+  .grid .pic { aspect-ratio: 1; overflow: hidden; background: #e7e1d3; }
+  .grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .grid figcaption { height: 44px; line-height: 44px; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+  .grid figure.new { box-shadow: 0 0 0 2px var(--gold), 0 0 28px rgba(232,194,122,.55), 0 14px 30px rgba(0,0,0,.45); animation: pop .6s ease; }
+  .grid figure.new::after { content: "NEW"; position: absolute; top: -10px; right: -10px; background: var(--gold); color: #2a1a05;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 4px 8px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+  @keyframes pop { from { opacity: 0; transform: scale(.85) rotate(var(--r, 0deg)); } }
+
+  .empty { text-align: center; padding: 60px 16px; color: var(--muted); line-height: 1.8; }
+  .empty .big { display: block; font-family: var(--serif); font-size: 22px; color: var(--gold-hi); margin-bottom: 6px; }
+  .err { background: rgba(122,31,53,.35); border: 1px solid rgba(232,194,122,.4); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
+  .err code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; }
+
+  footer { position: relative; z-index: 1; text-align: center; padding: 10px 20px 46px; font-family: var(--serif); color: var(--gold); letter-spacing: .12em; font-size: 14px; }
+
+  /* 크게 보기 */
+  #lb { position: fixed; inset: 0; background: rgba(6,8,18,.95); display: none; align-items: center; justify-content: center; z-index: 100; }
   #lb.on { display: flex; }
-  #lb img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
-  #lb .cap { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
-  #lb button { position: absolute; background: rgba(255,255,255,.1); border: none; color: #fff; font-size: 26px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
-  #lb button:hover { background: rgba(255,255,255,.22); }
-  #lbPrev { left: 16px; } #lbNext { right: 16px; } #lbClose { top: 14px; right: 16px; font-size: 20px !important; }
+  #lb img { max-width: 92vw; max-height: 82vh; object-fit: contain; border: 8px solid var(--paper); border-radius: 3px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  #lb .cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: var(--gold-hi); font-size: 14px; }
+  #lb .cap b { font-family: var(--hand); font-size: 24px; font-weight: 400; margin-right: 10px; }
+  #lb button { position: absolute; background: rgba(255,255,255,.08); border: 1px solid rgba(232,194,122,.35); color: #fff; font-size: 26px;
+    width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
+  #lb button:hover { background: rgba(232,194,122,.2); }
+  #lbPrev { left: 16px; } #lbNext { right: 16px; } #lbClose { top: 14px; right: 16px; font-size: 18px !important; }
+
   @media (max-width: 760px) {
     #menuBtn { display: block; }
-    nav { position: fixed; left: 0; top: 53px; z-index: 20; transform: translateX(-100%); transition: transform .2s; box-shadow: 4px 0 20px rgba(0,0,0,.15); }
-    nav.open { transform: none; }
-    main { padding: 16px 12px 60px; }
-    .grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
     #status { display: none; }
+    .bar { padding: 0 12px; }
+    .brand { margin-right: auto; }
+    .hero { padding: 34px 16px 20px; }
+    .ornament { margin-top: 16px; }
+    .layout { padding: 0 14px 30px; }
+    nav { position: fixed; left: 10px; top: calc(var(--bar) + 8px); z-index: 40; width: min(280px, 80vw); max-height: calc(100vh - var(--bar) - 20px);
+      transform: translateX(-115%); transition: transform .22s; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: rgba(16,21,42,.96); }
+    nav.open { transform: none; }
+    h2 { font-size: 22px; }
+    .folders { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fcard img, .fcard .ph { width: 44px; height: 44px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 24px 14px; padding: 6px 2px 10px; }
+    .grid figure { padding: 7px 7px 0; }
+    .grid figure::before { width: 52px; height: 16px; top: -7px; }
+    .grid figcaption { height: 34px; line-height: 34px; font-size: 18px; }
+    #lbPrev, #lbNext { bottom: 60px; top: auto; }
   }
 </style>
 </head>
 <body>
-<header>
-  <button id="menuBtn" aria-label="폴더 열기">☰</button>
-  <h1 id="title">Photo Album</h1>
+<div id="snow" aria-hidden="true"></div>
+<header class="bar">
+  <button id="menuBtn" class="icon-btn" aria-label="폴더 열기">☰</button>
+  <span class="brand" id="title"></span>
   <span id="status"></span>
-  <button id="refresh" title="새로고침">↻</button>
+  <button id="refresh" class="icon-btn" title="새로고침" aria-label="새로고침">↻</button>
 </header>
+<section class="hero">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroSub"></p>
+  <div class="ornament"><span id="heroCount">✦</span></div>
+</section>
 <div class="layout">
   <nav id="tree"></nav>
   <main id="main"><div class="empty">불러오는 중…</div></main>
 </div>
+<footer id="footer"></footer>
 <div id="lb">
   <button id="lbClose" aria-label="닫기">✕</button>
   <button id="lbPrev" aria-label="이전">‹</button>
@@ -98,14 +196,19 @@ const CONFIG = {
   repo: "",             // 예: "photo-album"
   branch: "",           // 비워두면 기본 브랜치 사용
   root: "photos",       // 사진을 넣는 최상위 폴더
-  title: "Photo Album",
+  title: "2026 송년회",                         // 큰 제목
+  eyebrow: "Year-End Party · 2026",              // 제목 위 작은 글씨
+  subtitle: "올해의 마지막 밤, 함께 웃었던 순간들",   // 제목 아래 문구
+  footer: "✦ Happy New Year 2027 ✦",             // 맨 아래 문구
+  newestFirst: true,    // 최신 사진(이름 뒤쪽)을 먼저 보여 주기
+  snow: true,           // 눈 내리는 효과
   autoRefresh: 30       // 새 사진 자동 확인 간격(초). 0 이면 끔
 };
 /* ================== */
 
 const IMG_EXT = /\.(jpe?g|png|gif|webp|avif|heic|bmp|svg)$/i;
 const $ = (s) => document.querySelector(s);
-let ROOT = null, current = null, includeSub = false, lbList = [], lbIdx = 0;
+let ROOT = null, current = null, includeSub = true, lbList = [], lbIdx = 0;
 
 function detectRepo() {
   let { owner, repo } = CONFIG;
@@ -149,7 +252,7 @@ function buildTree(entries, base) {
     node.files.push({ name: file, path: e.path, url: base + enc });
   }
   (function finish(n) {
-    n.files.sort((a, b) => a.name.localeCompare(b.name, "ko", { numeric: true }));
+    n.files.sort((a, b) => a.name.localeCompare(b.name, "ko", { numeric: true }) * (CONFIG.newestFirst ? -1 : 1));
     n.total = n.files.length;
     for (const d of Object.values(n.dirs)) n.total += finish(d);
     return n.total;
@@ -178,7 +281,7 @@ function renderTree() {
     const row = document.createElement("div"); row.className = "row" + (current === n ? " sel" : "");
     const kids = sortedDirs(n);
     const isOpen = depth === 0 || open.has(n.path) || (current && current.path.startsWith(n.path + "/"));
-    row.innerHTML = `<span class="caret ${kids.length ? (isOpen ? "open" : "") : "empty"}">▶</span><span>${depth === 0 ? "🏠" : "📁"}</span><span class="name"></span><span class="count">${n.total}</span>`;
+    row.innerHTML = `<span class="caret ${kids.length ? (isOpen ? "open" : "") : "leaf"}">▶</span><span class="ico">${depth === 0 ? "✦" : "❖"}</span><span class="name"></span><span class="count">${n.total}</span>`;
     row.querySelector(".name").textContent = n.name;
     const box = document.createElement("div"); box.className = "children" + (isOpen ? "" : " closed");
     row.querySelector(".caret").onclick = (ev) => {
@@ -217,12 +320,12 @@ function renderMain() {
 
   // subfolder cards
   const kids = sortedDirs(n);
-  if (kids.length && !includeSub) {
+  if (kids.length) {
     const fw = document.createElement("div"); fw.className = "folders";
     for (const k of kids) {
       const c = document.createElement("div"); c.className = "fcard";
       const f = firstImg(k);
-      c.innerHTML = (f ? `<img loading="lazy" alt="">` : `<div class="ph">📁</div>`) + `<div><span class="nm"></span><small>${k.total}장</small></div>`;
+      c.innerHTML = (f ? `<img loading="lazy" alt="">` : `<div class="ph">✦</div>`) + `<div><span class="nm"></span><small>사진 ${k.total}장</small></div>`;
       if (f) c.querySelector("img").src = f.url;
       c.querySelector(".nm").textContent = k.name;
       c.onclick = () => go(k); fw.append(c);
@@ -232,16 +335,19 @@ function renderMain() {
 
   const files = includeSub ? allFiles(n) : n.files;
   if (!files.length) {
-    if (!kids.length) m.insertAdjacentHTML("beforeend", `<div class="empty">아직 사진이 없어요.<br>GitHub 저장소의 <b>${n.path || "/"}</b> 폴더에 사진을 올리면 여기에 바로 나타나요.</div>`);
+    if (!kids.length) m.insertAdjacentHTML("beforeend", `<div class="empty"><span class="big">✨ 첫 사진을 기다리고 있어요</span>포토부스에서 찍은 사진이 곧 이곳에 걸려요.</div>`);
     return;
   }
   const grid = document.createElement("div"); grid.className = "grid";
+  const tilt = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9, -2.8, 1.2];
   files.forEach((f, i) => {
     const fig = document.createElement("figure");
-    fig.innerHTML = `<img loading="lazy" decoding="async" alt=""><figcaption></figcaption>`;
+    fig.style.setProperty("--r", tilt[i % tilt.length] + "deg");
+    if (fresh.has(f.path)) fig.classList.add("new");
+    fig.innerHTML = `<div class="pic"><img loading="lazy" decoding="async" alt=""></div><figcaption></figcaption>`;
     fig.querySelector("img").src = f.url;
     fig.querySelector("img").alt = f.name;
-    fig.querySelector("figcaption").textContent = f.name.replace(/\.[^.]+$/, "");
+    fig.querySelector("figcaption").textContent = captionOf(f.name) || "✦";
     fig.onclick = () => openLb(files, i);
     grid.append(fig);
   });
@@ -260,7 +366,9 @@ function openLb(list, i) { lbList = list; lbIdx = i; showLb(); $("#lb").classLis
 function showLb() {
   const f = lbList[lbIdx];
   $("#lbImg").src = f.url;
-  $("#lbCap").textContent = `${f.name}  ·  ${lbIdx + 1} / ${lbList.length}`;
+  const cap = $("#lbCap"); cap.textContent = `${lbIdx + 1} / ${lbList.length}`;
+  const c = captionOf(f.name);
+  if (c) { const b = document.createElement("b"); b.textContent = c; cap.prepend(b); }
   [lbIdx - 1, lbIdx + 1].forEach((j) => { if (lbList[j]) new Image().src = lbList[j].url; });
 }
 const step = (d) => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLb(); };
@@ -282,6 +390,39 @@ $("#refresh").onclick = () => load();
 window.addEventListener("popstate", () => { const n = findNode(decodeURIComponent(location.hash.slice(1))); if (n) go(n, false); });
 
 let lastSig = "", loading = false;
+let seenPaths = null;          // 처음 불러온 사진들
+const fresh = new Set();       // 화면을 연 뒤 새로 들어온 사진 (NEW 표시)
+
+// 폴라로이드 아래 글씨: 카메라 기본 파일명(IMG_1234 등)은 숨기고, 직접 지은 이름만 보여 줘요
+function captionOf(name) {
+  const base = name.replace(/\.[^.]+$/, "").trim();
+  if (/^(img|dsc|dscn|dcim|pxl|mvimg|kakaotalk|photo|image|screenshot|스크린샷|wp_|signal)/i.test(base)) return "";
+  if (/^[\d\s_\-.()]+$/.test(base)) return "";
+  return base;
+}
+
+// 제목·문구 채우기
+document.title = CONFIG.title;
+$("#title").textContent = CONFIG.title;
+$("#heroTitle").textContent = CONFIG.title;
+$("#eyebrow").textContent = CONFIG.eyebrow || "";
+$("#heroSub").textContent = CONFIG.subtitle || "";
+$("#footer").textContent = CONFIG.footer || "";
+$("#title").onclick = () => { if (ROOT) go(ROOT); };
+
+// 눈 내리는 효과
+if (CONFIG.snow) {
+  const box = $("#snow");
+  const count = innerWidth < 760 ? 26 : 48;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    const star = Math.random() < 0.18, size = star ? 2 + Math.random() * 2 : 2 + Math.random() * 3.5;
+    s.className = "flake" + (star ? " star" : "");
+    s.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;opacity:${0.35 + Math.random() * 0.5};` +
+      `animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s;--dx:${(Math.random() - 0.5) * 120}px`;
+    box.append(s);
+  }
+}
 
 // 사진 목록 가져오기
 // 1) 이 사이트의 photos.json (GitHub Actions가 사진 올릴 때마다 자동으로 만들어 줘요. 조회 한도 없음)
@@ -304,7 +445,6 @@ async function fetchList() {
 let usingApi = false;
 async function load(silent = false) {
   if (loading) return; loading = true;
-  document.title = CONFIG.title; $("#title").textContent = CONFIG.title;
   if (!silent) $("#status").textContent = "불러오는 중…";
   try {
     const { base, entries, api } = await fetchList();
@@ -314,9 +454,13 @@ async function load(silent = false) {
       lastSig = sig;
       const prevPath = current ? current.path : decodeURIComponent(location.hash.slice(1));
       ROOT = buildTree(entries, base);
+      const paths = allFiles(ROOT).map((f) => f.path);
+      if (seenPaths) paths.forEach((p) => { if (!seenPaths.has(p)) fresh.add(p); });
+      seenPaths = new Set(paths);
       current = findNode(prevPath) || ROOT;
       renderTree(); renderMain();
     }
+    $("#heroCount").textContent = ROOT.total ? `지금까지 ${ROOT.total}장의 추억` : "✦";
     $("#status").textContent = `사진 ${ROOT.total}장 · ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 갱신`;
   } catch (e) {
     if (silent) return;
