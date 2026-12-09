@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<title>2026 송년회</title>
+<title>2026년 연말앨범</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@
   .eyebrow { font-size: 12px; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; }
   .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 6.4vw, 64px); line-height: 1.15; margin: 14px 0 10px;
     background: linear-gradient(180deg, var(--gold-hi) 10%, var(--gold) 55%, var(--gold-lo) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent; white-space: pre-line; word-break: keep-all;
     text-shadow: 0 0 40px rgba(232,194,122,.18); }
   .hero p { margin: 0; font-family: var(--serif); color: #d8d3e3; font-size: clamp(15px, 2vw, 18px); }
   .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 0; color: var(--gold); font-size: 13px; }
@@ -192,11 +192,13 @@
    GitHub Pages(사용자명.github.io/저장소) 에서 열면 owner/repo 는 자동으로 잡혀요.
    다른 곳에서 열거나 자동 인식이 안 되면 아래 두 줄을 직접 채우세요. */
 const CONFIG = {
-  owner: "",            // 예: "my-github-id"
-  repo: "",             // 예: "photo-album"
+  owner: "IF-END",      // GitHub 아이디
+  repo: "chungsung",    // 저장소 이름
   branch: "",           // 비워두면 기본 브랜치 사용
   root: "photos",       // 사진을 넣는 최상위 폴더
-  title: "2026 송년회",                         // 큰 제목
+  brand: "2026년 연말앨범",                       // 왼쪽 위 이름 (브라우저 탭 제목)
+  title: "천성교회와 개척대\n추억앨범",             // 가운데 큰 제목 (\n 은 줄바꿈)
+  rootName: "전체 사진",                          // 폴더 목록 맨 위 이름
   eyebrow: "Year-End Party · 2026",              // 제목 위 작은 글씨
   subtitle: "올해의 마지막 밤, 함께 웃었던 순간들",   // 제목 아래 문구
   footer: "✦ Happy New Year 2027 ✦",             // 맨 아래 문구
@@ -236,7 +238,7 @@ function makeNode(name, path) { return { name, path, dirs: {}, files: [] }; }
 
 // base: 사진 주소 앞부분 ("" 이면 이 사이트에서 직접, 아니면 raw.githubusercontent 주소)
 function buildTree(entries, base) {
-  const root = makeNode(CONFIG.title, CONFIG.root);
+  const root = makeNode(CONFIG.rootName || "전체 사진", CONFIG.root);
   const prefix = CONFIG.root ? CONFIG.root.replace(/\/$/, "") + "/" : "";
   for (const e of entries) {
     if (e.type !== "blob" || !IMG_EXT.test(e.path)) continue;
@@ -403,8 +405,8 @@ function captionOf(name) {
 }
 
 // 제목·문구 채우기
-document.title = CONFIG.title;
-$("#title").textContent = CONFIG.title;
+document.title = CONFIG.brand || CONFIG.title.replace(/\n/g, " ");
+$("#title").textContent = CONFIG.brand || CONFIG.title.replace(/\n/g, " ");
 $("#heroTitle").textContent = CONFIG.title;
 $("#eyebrow").textContent = CONFIG.eyebrow || "";
 $("#heroSub").textContent = CONFIG.subtitle || "";
@@ -470,7 +472,7 @@ async function load(silent = false) {
       $("#main").innerHTML = `<div class="err">저장소 정보를 찾지 못했어요. <code>index.html</code> 위쪽 <code>CONFIG</code> 에 <code>owner</code> 와 <code>repo</code> 를 적어 주세요.</div>`;
     } else {
       $("#main").innerHTML = `<div class="err"></div>`;
-      $("#main .err").textContent = e.message;
+      $("#main .err").textContent = /fetch|network/i.test(e.message) ? "사진 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 ↻ 버튼을 눌러 주세요." : e.message;
     }
   } finally { loading = false; }
 }
