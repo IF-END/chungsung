@@ -398,6 +398,7 @@ function captionOf(name) {
   const base = name.replace(/\.[^.]+$/, "").trim();
   if (/^(img|dsc|dscn|dcim|pxl|mvimg|kakaotalk|photo|image|screenshot|스크린샷|wp_|signal)/i.test(base)) return "";
   if (/^[\d\s_\-.()]+$/.test(base)) return "";
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(base)) return "";   // 아이폰 등에서 올린 긴 영문·숫자 이름
   return base;
 }
 
