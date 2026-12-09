@@ -1,0 +1,46 @@
+# 사진을 올릴(커밋할) 때마다 photos.json(사진 목록)을 만들고 사이트를 다시 배포해요.
+# 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 해 두어야 해요.
+name: Deploy album
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build photo list
+        shell: python
+        run: |
+          import os, re, json
+          ext = re.compile(r"\.(jpe?g|png|gif|webp|avif|bmp|svg)$", re.I)
+          files = sorted(os.path.join(d, f).replace(os.sep, "/")
+                         for d, _, names in os.walk("photos") for f in names if ext.search(f))
+          with open("photos.json", "w", encoding="utf-8") as fp:
+              json.dump(files, fp, ensure_ascii=False)
+          print("photos:", len(files))
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
