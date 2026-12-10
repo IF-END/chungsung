@@ -7,7 +7,7 @@
 <title>2026년 연말앨범</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0b1020; --text: #f3efe6; --muted: #a9a6b8; --line: rgba(255,255,255,.09);
@@ -16,6 +16,7 @@
     --paper: #fbf8f1; --ink: #3a3145;
     --serif: "Gowun Batang", "Apple SD Gothic Neo", serif;
     --hand: "Nanum Pen Script", cursive;
+    --script: "Great Vibes", "Snell Roundhand", cursive;
     --bar: 54px;
   }
   * { box-sizing: border-box; }
@@ -59,6 +60,10 @@
     background: linear-gradient(180deg, var(--gold-hi) 10%, var(--gold) 55%, var(--gold-lo) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent; white-space: pre-line; word-break: keep-all;
     text-shadow: 0 0 40px rgba(232,194,122,.18); }
+  .hero h1 .script, .xm-head .script { display: block; font-family: var(--script); font-weight: 400; font-size: 1.12em; line-height: 1.1;
+    margin-top: .04em; letter-spacing: .01em;
+    background: linear-gradient(180deg, #fff6dc 0%, var(--gold) 60%, var(--gold-lo) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { margin: 0; font-family: var(--serif); color: #d8d3e3; font-size: clamp(15px, 2vw, 18px); }
   .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 0; color: var(--gold); font-size: 13px; }
   .ornament::before, .ornament::after { content: ""; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
@@ -138,6 +143,55 @@
   #lb button:hover { background: rgba(232,194,122,.2); }
   #lbPrev { left: 16px; } #lbNext { right: 16px; } #lbClose { top: 14px; right: 16px; font-size: 18px !important; }
 
+  /* 크리스마스 트리 보기 */
+  .tree-cta { margin-top: 20px; background: linear-gradient(180deg, #2c7a4b, #17502f); color: #fff; border: 1px solid rgba(232,194,122,.6);
+    border-radius: 999px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 22px rgba(23,80,47,.5); }
+  .tree-cta:hover { filter: brightness(1.12); }
+  #xmas { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden;
+    background: radial-gradient(900px 520px at 50% 38%, rgba(30,90,60,.35), transparent 70%), radial-gradient(1100px 600px at 50% -10%, rgba(122,31,53,.55), transparent 62%), #070b18; }
+  #xmas.on { display: flex; }
+  .xm-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 5; }
+  .xm-head { text-align: center; margin-top: 2.2vh; z-index: 2; }
+  .xm-head .t { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 3.4vh, 34px); color: var(--gold-hi); }
+  .xm-head .script { font-size: clamp(26px, 4.6vh, 46px); display: inline-block; margin-left: 10px; }
+  .xm-tree { position: relative; margin: auto 0; flex-shrink: 0; }
+  .xm-bg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, #2f8a55 0%, #1b5e3a 45%, #0f3d26 100%); filter: drop-shadow(0 0 30px rgba(47,138,85,.35)); }
+  .xm-bg::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(160deg, transparent 0 22px, rgba(255,255,255,.04) 22px 24px), repeating-linear-gradient(20deg, transparent 0 26px, rgba(0,0,0,.08) 26px 28px); }
+  .xm-trunk { position: absolute; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #4a2e1a, #6b4426, #4a2e1a); border-radius: 0 0 6px 6px; }
+  .xm-star { position: absolute; left: 50%; transform: translate(-50%, -62%); color: #ffe08a; line-height: 1; z-index: 3;
+    text-shadow: 0 0 18px #ffd36b, 0 0 40px rgba(255,211,107,.7); animation: starGlow 2.4s ease-in-out infinite; }
+  @keyframes starGlow { 50% { text-shadow: 0 0 28px #fff0b8, 0 0 70px rgba(255,211,107,.95); transform: translate(-50%, -62%) scale(1.06); } }
+  .xm-light { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 1; animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .25; transform: scale(.7); } }
+  .xm-rows { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  .xm-row { display: flex; justify-content: center; }
+  .orn { position: relative; border-radius: 50%; padding: 0; border: none; cursor: pointer; background: #c0392b;
+    box-shadow: 0 0 0 3px #e8c27a, 0 6px 16px rgba(0,0,0,.5), inset 0 0 12px rgba(0,0,0,.3); transition: transform .3s ease, box-shadow .3s; }
+  .orn::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 14px; height: 9px;
+    background: linear-gradient(90deg, #b8893e, #fbe7b8, #b8893e); border-radius: 3px 3px 1px 1px; }
+  .orn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .orn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), transparent 32%); }
+  .orn.deco { cursor: default; }
+  .orn:not(.deco):hover, .orn.glow { transform: scale(1.12); box-shadow: 0 0 0 3px #fff3cf, 0 0 26px #ffd36b, 0 6px 16px rgba(0,0,0,.5); z-index: 3; }
+  .orn.hang { animation: hang .7s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes hang { from { opacity: 0; transform: translateY(-40px) scale(.3); } }
+  .orn.swap img { animation: fadeSwap .8s ease; }
+  @keyframes fadeSwap { from { opacity: 0; } }
+  #xmSpot { position: absolute; left: 50%; top: 50%; z-index: 6; background: var(--paper); padding: 12px 12px 0; border-radius: 3px; pointer-events: none;
+    box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(255,211,107,.35); opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-6deg);
+    transition: opacity .55s ease, transform .7s cubic-bezier(.2,1.3,.4,1); }
+  #xmSpot.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+  #xmSpot img { display: block; max-width: min(62vw, 560px); max-height: 56vh; object-fit: contain; }
+  #xmSpot b { display: block; height: 50px; line-height: 50px; text-align: center; font-family: var(--hand); font-weight: 400; font-size: 28px; color: var(--ink); }
+  #xmSpot .tag { position: absolute; top: -14px; right: -14px; background: var(--gold); color: #2a1a05; font-weight: 800; font-size: 13px; padding: 5px 11px;
+    border-radius: 999px; letter-spacing: .06em; display: none; }
+  #xmSpot.new .tag { display: block; }
+  .xm-foot { margin-bottom: 2vh; text-align: center; font-family: var(--script); color: var(--gold); font-size: min(3.4vh, 6.4vw, 34px); white-space: nowrap; z-index: 2; }
+  .xm-empty { color: var(--muted); font-family: var(--serif); margin-top: 30vh; text-align: center; }
+
   @media (max-width: 760px) {
     #menuBtn { display: block; }
     #status { display: none; }
@@ -157,6 +211,10 @@
     .grid figure::before { width: 52px; height: 16px; top: -7px; }
     .grid figcaption { height: 34px; line-height: 34px; font-size: 18px; }
     #lbPrev, #lbNext { bottom: 60px; top: auto; }
+    .xm-head { margin-top: 64px; }
+    .xm-head .script { display: block; margin: 2px 0 0; }
+    #xmSpot img { max-width: 78vw; max-height: 52vh; }
+    #xmSpot b { height: 42px; line-height: 42px; font-size: 24px; }
   }
 </style>
 </head>
@@ -166,6 +224,7 @@
   <button id="menuBtn" class="icon-btn" aria-label="폴더 열기">☰</button>
   <span class="brand" id="title"></span>
   <span id="status"></span>
+  <button id="treeBtn" class="icon-btn" title="크리스마스 트리로 보기" aria-label="크리스마스 트리로 보기">🎄</button>
   <button id="refresh" class="icon-btn" title="새로고침" aria-label="새로고침">↻</button>
 </header>
 <section class="hero">
@@ -173,12 +232,23 @@
   <h1 id="heroTitle"></h1>
   <p id="heroSub"></p>
   <div class="ornament"><span id="heroCount">✦</span></div>
+  <button class="tree-cta" id="treeCta">🎄 트리로 보기</button>
 </section>
 <div class="layout">
   <nav id="tree"></nav>
   <main id="main"><div class="empty">불러오는 중…</div></main>
 </div>
 <footer id="footer"></footer>
+<div id="xmas">
+  <div class="xm-tools">
+    <button id="xmFull" class="icon-btn" title="전체 화면" aria-label="전체 화면">⛶</button>
+    <button id="xmClose" class="icon-btn" title="닫기" aria-label="트리 닫기">✕</button>
+  </div>
+  <div class="xm-head" id="xmHead"></div>
+  <div class="xm-tree" id="xmTree"></div>
+  <div id="xmSpot"><span class="tag">NEW</span><img alt=""><b></b></div>
+  <div class="xm-foot">Merry Christmas &amp; Happy New Year</div>
+</div>
 <div id="lb">
   <button id="lbClose" aria-label="닫기">✕</button>
   <button id="lbPrev" aria-label="이전">‹</button>
@@ -197,7 +267,8 @@ const CONFIG = {
   branch: "",           // 비워두면 기본 브랜치 사용
   root: "photos",       // 사진을 넣는 최상위 폴더
   brand: "2026년 연말앨범",                       // 왼쪽 위 이름 (브라우저 탭 제목)
-  title: "천성교회와 개척대\n추억앨범",             // 가운데 큰 제목 (\n 은 줄바꿈)
+  title: "천성교회 개척대",                       // 가운데 큰 제목
+  titleScript: "Memories",                       // 큰 제목 아래 필기체 글씨 (비우면 없음)
   rootName: "전체 사진",                          // 폴더 목록 맨 위 이름
   eyebrow: "Year-End Party · 2026",              // 제목 위 작은 글씨
   subtitle: "올해의 마지막 밤, 함께 웃었던 순간들",   // 제목 아래 문구
@@ -408,6 +479,10 @@ function captionOf(name) {
 document.title = CONFIG.brand || CONFIG.title.replace(/\n/g, " ");
 $("#title").textContent = CONFIG.brand || CONFIG.title.replace(/\n/g, " ");
 $("#heroTitle").textContent = CONFIG.title;
+if (CONFIG.titleScript) {
+  const s = document.createElement("span"); s.className = "script"; s.textContent = CONFIG.titleScript;
+  $("#heroTitle").append(s);
+}
 $("#eyebrow").textContent = CONFIG.eyebrow || "";
 $("#heroSub").textContent = CONFIG.subtitle || "";
 $("#footer").textContent = CONFIG.footer || "";
@@ -462,6 +537,7 @@ async function load(silent = false) {
       seenPaths = new Set(paths);
       current = findNode(prevPath) || ROOT;
       renderTree(); renderMain();
+      if (XM.open) buildXmas(false);
     }
     $("#heroCount").textContent = ROOT.total ? `지금까지 ${ROOT.total}장의 추억` : "✦";
     $("#status").textContent = `사진 ${ROOT.total}장 · ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })} 갱신`;
@@ -482,6 +558,161 @@ load();
 if (CONFIG.autoRefresh > 0) setInterval(() => {
   if (!usingApi && document.visibilityState === "visible" && !$("#lb").classList.contains("on")) load(true);
 }, CONFIG.autoRefresh * 1000);
+
+/* ===== 크리스마스 트리 보기 =====
+   사진이 동그란 오너먼트로 트리에 하나씩 걸리고, 몇 초마다 한 장씩 가운데에 크게 보여 줘요.
+   새로 올라온 사진은 가장 먼저 크게 보여 줘요. 사진이 트리 칸보다 많으면 걸린 사진이 차례로 바뀌어요. */
+var XM = { open: false, timer: null, hideTimer: null, queue: [], shown: new Set(), spotted: new Set(), cursor: 0, files: [], slots: [] };
+const DECO = ["#c0392b", "#d4a537", "#2e6fb7", "#b03a7a", "#cfd6de", "#2f9e6b"];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function buildXmas(first) {
+  const files = ROOT ? allFiles(ROOT) : [];
+  const n = files.length, mobile = innerWidth < 760;
+  let k = Math.ceil((Math.sqrt(8 * Math.max(n, 1) + 1) - 1) / 2);
+  k = Math.min(Math.max(k, 4), mobile ? 6 : 8);
+  const cap = k * (k + 1) / 2;
+  const H = innerHeight * (mobile ? 0.66 : 0.7), W = innerWidth * 0.94;
+  const s = Math.floor(Math.min(H / ((k + 1) * 1.16), W / ((k + 1) * 1.22), 132));
+  const gap = Math.round(s * 0.16), top = Math.round(s * 0.95);
+  const treeH = top + k * (s + gap) + Math.round(s * 0.15);
+  const treeW = Math.round(treeH * 1.06), trunkH = Math.round(s * 0.45);
+
+  const head = $("#xmHead"); head.innerHTML = "";
+  const t = document.createElement("span"); t.className = "t"; t.textContent = CONFIG.title.replace(/\n/g, " "); head.append(t);
+  if (CONFIG.titleScript) { const sc = document.createElement("span"); sc.className = "script"; sc.textContent = CONFIG.titleScript; head.append(sc); }
+
+  const tree = $("#xmTree"); tree.innerHTML = "";
+  tree.style.width = treeW + "px"; tree.style.height = treeH + trunkH + "px";
+  const bg = document.createElement("div"); bg.className = "xm-bg"; bg.style.bottom = trunkH + "px"; tree.append(bg);
+  const trunk = document.createElement("div"); trunk.className = "xm-trunk";
+  Object.assign(trunk.style, { top: treeH - 2 + "px", width: Math.round(s * 0.7) + "px", height: trunkH + 2 + "px" });
+  tree.append(trunk);
+  const star = document.createElement("div"); star.className = "xm-star"; star.textContent = "★";
+  Object.assign(star.style, { top: Math.round(s * 0.1) + "px", fontSize: Math.round(s * 1.05) + "px" });
+  tree.append(star);
+
+  // 반짝이는 전구
+  const lightColors = ["#ffd36b", "#ff6b6b", "#fff3cf", "#7ee0ff", "#ffd36b"];
+  for (let i = 0; i < k * 8; i++) {
+    const y = 0.14 + Math.random() * 0.84, x = 0.5 + (Math.random() - 0.5) * y * 0.94;
+    const d = document.createElement("span"); d.className = "xm-light";
+    const c = lightColors[i % lightColors.length];
+    Object.assign(d.style, { left: x * treeW + "px", top: y * treeH + "px", background: c, boxShadow: `0 0 8px ${c}, 0 0 14px ${c}`,
+      animationDelay: (-Math.random() * 1.8) + "s", animationDuration: (1.2 + Math.random() * 1.6) + "s" });
+    tree.append(d);
+  }
+
+  // 오너먼트(사진) 줄
+  const rows = document.createElement("div"); rows.className = "xm-rows";
+  Object.assign(rows.style, { paddingTop: top + "px", gap: gap + "px" });
+  tree.append(rows);
+  const shownList = n > cap ? files.slice(0, cap) : files;
+  XM.files = files; XM.cursor = shownList.length % Math.max(n, 1); XM.slots = [];
+  const prevShown = XM.shown; XM.shown = new Set(shownList.map((f) => f.path));
+  let idx = 0, delay = 0;
+  for (let r = 0; r < k; r++) {
+    const row = document.createElement("div"); row.className = "xm-row"; row.style.gap = gap + "px";
+    for (let c = 0; c <= r; c++, idx++) {
+      const b = document.createElement("button"); b.className = "orn";
+      Object.assign(b.style, { width: s + "px", height: s + "px" });
+      const f = shownList[idx];
+      if (f) {
+        b.innerHTML = `<img alt="" decoding="async">`; b.querySelector("img").src = f.url; b.querySelector("img").alt = f.name;
+        b.dataset.path = f.path;
+        b.onclick = () => openLb(XM.files, XM.files.findIndex((x) => x.path === b.dataset.path));
+        const isNew = !prevShown.has(f.path);
+        if (!reduceMotion && (first || isNew)) { b.classList.add("hang"); b.style.animationDelay = (first ? delay : 0) + "ms"; delay += 110; }
+        XM.slots.push(b);
+      } else {
+        b.classList.add("deco"); b.tabIndex = -1; b.setAttribute("aria-hidden", "true");
+        b.style.background = `radial-gradient(circle at 35% 30%, #fff8 0, transparent 30%), ${DECO[idx % DECO.length]}`;
+        if (!reduceMotion && first) { b.classList.add("hang"); b.style.animationDelay = delay + "ms"; delay += 60; }
+      }
+      row.append(b);
+    }
+    rows.append(row);
+  }
+  if (!n) {
+    const e = document.createElement("div"); e.className = "xm-empty"; e.textContent = "첫 사진이 걸리기를 기다리고 있어요 ✨";
+    tree.append(e);
+  }
+  // 새 사진은 먼저 크게 보여 주기
+  if (!first) files.forEach((f) => { if (fresh.has(f.path) && !XM.queue.includes(f.path) && !XM.spotted?.has(f.path)) XM.queue.push(f.path); });
+  return first ? delay : 0;
+}
+
+function spotlight() {
+  if (!XM.open || !XM.slots.length || $("#lb").classList.contains("on") || $("#xmSpot").classList.contains("on")) return;
+  let path = null, isNew = false;
+  while (XM.queue.length && !path) { const p = XM.queue.shift(); if (XM.files.some((f) => f.path === p)) { path = p; isNew = true; } }
+  let slot = path && XM.slots.find((b) => b.dataset.path === path);
+  if (path && !slot) {                     // 새 사진이 트리에 없으면 아무 칸에 걸기
+    slot = XM.slots[Math.floor(Math.random() * XM.slots.length)];
+    setSlot(slot, XM.files.find((f) => f.path === path));
+  }
+  if (!slot) slot = XM.slots[Math.floor(Math.random() * XM.slots.length)];
+  const f = XM.files.find((x) => x.path === slot.dataset.path);
+  if (!f) return;
+  XM.spotted.add(f.path);
+  slot.classList.add("glow");
+  const sp = $("#xmSpot");
+  sp.querySelector("img").src = f.url;
+  sp.querySelector("b").textContent = captionOf(f.name) || "✦";
+  sp.classList.toggle("new", isNew);
+  sp.classList.add("on");
+  clearTimeout(XM.hideTimer);
+  XM.hideTimer = setTimeout(() => {
+    sp.classList.remove("on"); slot.classList.remove("glow");
+    if (XM.files.length > XM.slots.length) rotateOne(slot);
+  }, 3600);
+}
+
+function setSlot(slot, f) {
+  if (!slot || !f) return;
+  XM.shown.delete(slot.dataset.path); XM.shown.add(f.path);
+  slot.dataset.path = f.path;
+  const img = slot.querySelector("img"); img.src = f.url; img.alt = f.name;
+  slot.classList.remove("swap"); void slot.offsetWidth; slot.classList.add("swap");
+}
+
+// 트리에 안 걸린 사진을 차례로 바꿔 걸기
+function rotateOne(except) {
+  const n = XM.files.length;
+  for (let tries = 0; tries < n; tries++) {
+    const f = XM.files[XM.cursor % n]; XM.cursor++;
+    if (XM.shown.has(f.path)) continue;
+    const options = XM.slots.filter((b) => b !== except);
+    setSlot(options[Math.floor(Math.random() * options.length)], f);
+    return;
+  }
+}
+
+function openXmas() {
+  XM.open = true; XM.queue = [];
+  $("#xmas").classList.add("on"); document.body.style.overflow = "hidden";
+  const wait = buildXmas(true);
+  clearInterval(XM.timer);
+  setTimeout(() => { if (XM.open) { spotlight(); XM.timer = setInterval(spotlight, 6000); } }, wait + 900);
+}
+function closeXmas() {
+  XM.open = false; clearInterval(XM.timer); clearTimeout(XM.hideTimer);
+  $("#xmSpot").classList.remove("on");
+  $("#xmas").classList.remove("on"); document.body.style.overflow = "";
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+$("#treeBtn").onclick = openXmas;
+$("#treeCta").onclick = openXmas;
+$("#xmClose").onclick = closeXmas;
+$("#xmFull").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else ($("#xmas").requestFullscreen || $("#xmas").webkitRequestFullscreen || (() => {})).call($("#xmas"));
+};
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && XM.open && !$("#lb").classList.contains("on")) closeXmas(); }, true);
+$("#xmTree").addEventListener("animationend", (e) => { if (e.target.classList.contains("hang")) { e.target.classList.remove("hang"); e.target.style.animationDelay = ""; } });
+let xmResize = null;
+addEventListener("resize", () => { if (!XM.open) return; clearTimeout(xmResize); xmResize = setTimeout(() => buildXmas(false), 250); });
+if (location.hash === "#tree") openXmas.call(null);
 </script>
 </body>
 </html>
