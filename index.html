@@ -147,40 +147,40 @@
   .tree-cta { margin-top: 20px; background: linear-gradient(180deg, #2c7a4b, #17502f); color: #fff; border: 1px solid rgba(232,194,122,.6);
     border-radius: 999px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 22px rgba(23,80,47,.5); }
   .tree-cta:hover { filter: brightness(1.12); }
-  #xmas { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden;
+  #xmas { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: flex-start; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth;
     background: radial-gradient(900px 520px at 50% 38%, rgba(30,90,60,.35), transparent 70%), radial-gradient(1100px 600px at 50% -10%, rgba(122,31,53,.55), transparent 62%), #070b18; }
   #xmas.on { display: flex; }
-  .xm-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 5; }
-  .xm-head { text-align: center; margin-top: 2.2vh; z-index: 2; }
+  .xm-tools { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 7; }
+  .xm-head { text-align: center; margin-top: 2.2vh; z-index: 2; flex-shrink: 0; }
+  .xm-head .count { margin-top: 8px; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+  .xm-head .count b { color: var(--gold-hi); font-size: 17px; }
+  .xm-head .bar2 { width: min(260px, 60vw); height: 6px; margin: 8px auto 0; border-radius: 9px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .xm-head .bar2 i { display: block; height: 100%; background: linear-gradient(90deg, #b8893e, #ffe08a); border-radius: 9px; transition: width .8s ease; }
   .xm-head .t { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 3.4vh, 34px); color: var(--gold-hi); }
   .xm-head .script { font-size: clamp(26px, 4.6vh, 46px); display: inline-block; margin-left: 10px; }
-  .xm-tree { position: relative; margin: auto 0; flex-shrink: 0; }
-  .xm-bg { position: absolute; left: 0; right: 0; top: 0; bottom: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    background: linear-gradient(180deg, #2f8a55 0%, #1b5e3a 45%, #0f3d26 100%); filter: drop-shadow(0 0 30px rgba(47,138,85,.35)); }
-  .xm-bg::after { content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(160deg, transparent 0 22px, rgba(255,255,255,.04) 22px 24px), repeating-linear-gradient(20deg, transparent 0 26px, rgba(0,0,0,.08) 26px 28px); }
-  .xm-trunk { position: absolute; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #4a2e1a, #6b4426, #4a2e1a); border-radius: 0 0 6px 6px; }
+  .xm-tree { position: relative; margin: 3vh 0 0; flex-shrink: 0; }
+  .xm-svg { position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 0 40px rgba(47,138,85,.28)); }
   .xm-star { position: absolute; left: 50%; transform: translate(-50%, -62%); color: #ffe08a; line-height: 1; z-index: 3;
     text-shadow: 0 0 18px #ffd36b, 0 0 40px rgba(255,211,107,.7); animation: starGlow 2.4s ease-in-out infinite; }
   @keyframes starGlow { 50% { text-shadow: 0 0 28px #fff0b8, 0 0 70px rgba(255,211,107,.95); transform: translate(-50%, -62%) scale(1.06); } }
   .xm-light { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 1; animation: twinkle 1.8s ease-in-out infinite; }
   @keyframes twinkle { 50% { opacity: .25; transform: scale(.7); } }
-  .xm-rows { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-  .xm-row { display: flex; justify-content: center; }
-  .orn { position: relative; border-radius: 50%; padding: 0; border: none; cursor: pointer; background: #c0392b;
+  .orn { position: absolute; z-index: 2; border-radius: 50%; padding: 0; border: none; cursor: pointer; background: radial-gradient(circle at 35% 30%, #5a7a8c, #1d2a3a);
     box-shadow: 0 0 0 3px #e8c27a, 0 6px 16px rgba(0,0,0,.5), inset 0 0 12px rgba(0,0,0,.3); transition: transform .3s ease, box-shadow .3s; }
   .orn::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 14px; height: 9px;
     background: linear-gradient(90deg, #b8893e, #fbe7b8, #b8893e); border-radius: 3px 3px 1px 1px; }
   .orn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .orn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), transparent 32%); }
-  .orn.deco { cursor: default; }
-  .orn:not(.deco):hover, .orn.glow { transform: scale(1.12); box-shadow: 0 0 0 3px #fff3cf, 0 0 26px #ffd36b, 0 6px 16px rgba(0,0,0,.5); z-index: 3; }
+  .orn.slot { cursor: default; background: rgba(255,255,255,.03); box-shadow: none; border: 2px dashed rgba(232,194,122,.38); }
+  .orn.slot::after { display: none; }
+  .orn.slot::before { opacity: .4; }
+  .orn:not(.slot):hover, .orn.glow { transform: scale(1.12); box-shadow: 0 0 0 3px #fff3cf, 0 0 26px #ffd36b, 0 6px 16px rgba(0,0,0,.5); z-index: 3; }
   .orn.hang { animation: hang .7s cubic-bezier(.3,1.5,.5,1) both; }
   @keyframes hang { from { opacity: 0; transform: translateY(-40px) scale(.3); } }
   .orn.swap img { animation: fadeSwap .8s ease; }
   @keyframes fadeSwap { from { opacity: 0; } }
-  #xmSpot { position: absolute; left: 50%; top: 50%; z-index: 6; background: var(--paper); padding: 12px 12px 0; border-radius: 3px; pointer-events: none;
+  #xmSpot { position: fixed; left: 50%; top: 50%; z-index: 6; background: var(--paper); padding: 12px 12px 0; border-radius: 3px; pointer-events: none;
     box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(255,211,107,.35); opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-6deg);
     transition: opacity .55s ease, transform .7s cubic-bezier(.2,1.3,.4,1); }
   #xmSpot.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
@@ -189,7 +189,7 @@
   #xmSpot .tag { position: absolute; top: -14px; right: -14px; background: var(--gold); color: #2a1a05; font-weight: 800; font-size: 13px; padding: 5px 11px;
     border-radius: 999px; letter-spacing: .06em; display: none; }
   #xmSpot.new .tag { display: block; }
-  .xm-foot { margin-bottom: 2vh; text-align: center; font-family: var(--script); color: var(--gold); font-size: min(3.4vh, 6.4vw, 34px); white-space: nowrap; z-index: 2; }
+  .xm-foot { margin: 4vh 0 5vh; flex-shrink: 0; text-align: center; font-family: var(--script); color: var(--gold); font-size: min(3.4vh, 6.4vw, 34px); white-space: nowrap; z-index: 2; }
   .xm-empty { color: var(--muted); font-family: var(--serif); margin-top: 30vh; text-align: center; }
 
   @media (max-width: 760px) {
@@ -275,7 +275,8 @@ const CONFIG = {
   footer: "✦ Happy New Year 2027 ✦",             // 맨 아래 문구
   newestFirst: true,    // 최신 사진(이름 뒤쪽)을 먼저 보여 주기
   snow: true,           // 눈 내리는 효과
-  autoRefresh: 30       // 새 사진 자동 확인 간격(초). 0 이면 끔
+  autoRefresh: 30,      // 새 사진 자동 확인 간격(초). 0 이면 끔
+  treeSlots: 100        // 트리에 걸 수 있는 사진 칸 수. 사진이 더 많아지면 트리가 그만큼 더 길어져요
 };
 /* ================== */
 
@@ -566,80 +567,165 @@ var XM = { open: false, timer: null, hideTimer: null, queue: [], shown: new Set(
 const DECO = ["#c0392b", "#d4a537", "#2e6fb7", "#b03a7a", "#cfd6de", "#2f9e6b"];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// 작은 고정 난수: 새로고침해도 칸 위치/순서가 똑같이 나오도록
+function seeded(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+
+// 트리 모양 계산: 여러 층의 가지(아래로 처진 끝)가 겹쳐 쌓인 전나무
+function treeShape(W, H, s) {
+  const T = Math.max(4, Math.min(11, Math.round(H / (W * 0.3))));
+  const top0 = s * 1.1, ov = 0.72;
+  const tierH = (H - top0) / (1 + ov * (T - 1));
+  const tiers = [];
+  for (let i = 0; i < T; i++) {
+    const yT = top0 + i * tierH * ov, yB = yT + tierH;
+    const hb = (W / 2) * (0.3 + 0.7 * (i + 1) / T);
+    const ht = i === 0 ? 0 : hb * 0.4;
+    tiers.push({ yT, yB, hb, ht });
+  }
+  const half = (y) => {
+    let w = 0;
+    for (const t of tiers) if (y >= t.yT && y <= t.yB) w = Math.max(w, t.ht + (t.hb - t.ht) * (y - t.yT) / (t.yB - t.yT));
+    return w;
+  };
+  return { T, top0, tiers, half };
+}
+
+// 칸(사진 자리) 배치
+function treeSlots(W, H, s) {
+  const sh = treeShape(W, H, s), px = s * 1.3, py = s * 1.2, rnd = seeded(7), pts = [];
+  for (let y = sh.top0 + s * 1.05; y <= H - s * 0.55; y += py) {
+    const hw = sh.half(y) - s * 0.62;
+    if (hw < 0) continue;
+    const cnt = Math.floor((2 * hw) / px) + 1, x0 = W / 2 - ((cnt - 1) * px) / 2;
+    for (let c = 0; c < cnt; c++) pts.push({ x: x0 + c * px + (rnd() - 0.5) * s * 0.16, y: y + (rnd() - 0.5) * s * 0.18 });
+  }
+  return { sh, pts };
+}
+
+function treeSvg(W, H, sh, s, extra) {
+  const cx = W / 2, rnd = seeded(11), NS = "http://www.w3.org/2000/svg";
+  let defs = `<defs>
+    <linearGradient id="gNeedle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9a62"/><stop offset=".55" stop-color="#1f6b41"/><stop offset="1" stop-color="#134a2c"/></linearGradient>
+    <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2414"/><stop offset=".5" stop-color="#7a4d2a"/><stop offset="1" stop-color="#3b2414"/></linearGradient>
+    <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e1222"/><stop offset=".45" stop-color="#c0303f"/><stop offset="1" stop-color="#5a0e1b"/></linearGradient>
+  </defs>`;
+  let body = "";
+  // 줄기와 화분
+  const tw = s * 0.9, potTop = H + extra * 0.32, potH = extra * 0.6, potW = Math.min(W * 0.32, s * 3.6);
+  body += `<rect x="${cx - tw / 2}" y="${H - s}" width="${tw}" height="${potTop - H + s + 4}" fill="url(#gTrunk)"/>`;
+  body += `<path d="M${cx - potW / 2},${potTop} L${cx + potW / 2},${potTop} L${cx + potW * 0.38},${potTop + potH} L${cx - potW * 0.38},${potTop + potH} Z" fill="url(#gPot)"/>`;
+  body += `<rect x="${cx - potW / 2 - 6}" y="${potTop - 4}" width="${potW + 12}" height="${Math.max(10, potH * 0.2)}" rx="4" fill="#d4a537"/>`;
+  // 층 (아래층부터 그려야 위층 가지가 덮어요)
+  for (let i = sh.tiers.length - 1; i >= 0; i--) {
+    const t = sh.tiers[i], hgt = t.yB - t.yT;
+    const apexY = t.ht > 0 ? t.yT - (t.ht * hgt) / (t.hb - t.ht) : t.yT;
+    const n = Math.max(3, Math.round((2 * t.hb) / (s * 1.35))), drop = Math.min(s * 0.5, hgt * 0.16);
+    const seg = (2 * t.hb) / n;
+    let edge = "";
+    for (let j = 0; j < n; j++) {
+      const x1 = cx + t.hb - (j + 1) * seg, mx = cx + t.hb - (j + 0.5) * seg;
+      edge += ` Q${mx},${t.yB + drop * (1.5 + rnd() * 0.5)} ${x1},${t.yB}`;
+    }
+    const bulge = t.hb * 0.06;
+    const d = `M${cx},${apexY} Q${cx + t.hb * 0.45 + bulge},${(apexY + t.yB) / 2} ${cx + t.hb},${t.yB}${edge} Q${cx - t.hb * 0.45 - bulge},${(apexY + t.yB) / 2} ${cx},${apexY} Z`;
+    body += `<path d="${d}" fill="#0a2a19" transform="translate(0 ${s * 0.12})" opacity=".85"/>`;
+    body += `<path d="${d}" fill="url(#gNeedle)"/>`;
+    body += `<path d="${d}" fill="url(#gSide)"/>`;
+    // 솔잎 결
+    let nd = "";
+    const strokes = Math.round(t.hb / 5);
+    for (let k = 0; k < strokes; k++) {
+      const yy = t.yT + (0.15 + rnd() * 0.8) * hgt, hw = (t.ht + (t.hb - t.ht) * (yy - t.yT) / hgt) * 0.92;
+      const xx = cx + (rnd() * 2 - 1) * hw, dir = xx < cx ? -1 : 1, len = s * (0.18 + rnd() * 0.25);
+      nd += `M${xx},${yy} l${dir * len},${len * 0.55} `;
+    }
+    body += `<path d="${nd}" stroke="#8fe0a8" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round" fill="none"/>`;
+    // 가지 끝에 쌓인 눈
+    let snow = "";
+    for (let j = 0; j < n; j++) {
+      if (rnd() < 0.3) continue;
+      const mx = cx + t.hb - (j + 0.5) * seg, w = seg * (0.25 + rnd() * 0.2);
+      snow += `M${mx - w},${t.yB + drop * 0.55} Q${mx},${t.yB + drop * 0.05} ${mx + w},${t.yB + drop * 0.55} `;
+    }
+    body += `<path d="${snow}" stroke="#f4f8ff" stroke-opacity=".85" stroke-width="${Math.max(3, s * 0.11)}" stroke-linecap="round" fill="none"/>`;
+    // 금색 구슬 가랜드
+    const ya = t.yT + hgt * 0.42, yb = t.yT + hgt * 0.78, flip = i % 2 ? -1 : 1;
+    const wa = sh.half(ya) * 0.96, wb = sh.half(yb) * 0.96;
+    body += `<path d="M${cx - flip * wa},${ya} Q${cx},${(ya + yb) / 2 + hgt * 0.32} ${cx + flip * wb},${yb}" stroke="#ffd36b" stroke-width="${Math.max(3.5, s * 0.09)}" stroke-dasharray="0 ${Math.max(9, s * 0.22)}" stroke-linecap="round" fill="none" opacity=".9"/>`;
+  }
+  return `<svg class="xm-svg" xmlns="${NS}" width="${W}" height="${H + extra}" viewBox="0 0 ${W} ${H + extra}">${defs}${body}</svg>`;
+}
+
 function buildXmas(first) {
   const files = ROOT ? allFiles(ROOT) : [];
   const n = files.length, mobile = innerWidth < 760;
-  let k = Math.ceil((Math.sqrt(8 * Math.max(n, 1) + 1) - 1) / 2);
-  k = Math.min(Math.max(k, 4), mobile ? 6 : 8);
-  const cap = k * (k + 1) / 2;
-  const H = innerHeight * (mobile ? 0.66 : 0.7), W = innerWidth * 0.94;
-  const s = Math.floor(Math.min(H / ((k + 1) * 1.16), W / ((k + 1) * 1.22), 132));
-  const gap = Math.round(s * 0.16), top = Math.round(s * 0.95);
-  const treeH = top + k * (s + gap) + Math.round(s * 0.15);
-  const treeW = Math.round(treeH * 1.06), trunkH = Math.round(s * 0.45);
+  const want = Math.max(CONFIG.treeSlots || 100, n);
+  const W = Math.round(Math.min(innerWidth * (mobile ? 0.97 : 0.92), 1000));
+  const s = Math.round(mobile ? Math.max(34, Math.min(44, W / 8.4)) : Math.max(50, Math.min(78, W / 12.5)));
+  // 칸 수가 원하는 만큼 될 때까지 트리를 길게
+  let H = Math.round(W * 1.05), lay = treeSlots(W, H, s);
+  while (lay.pts.length < want) { H += Math.round(s * 0.6); lay = treeSlots(W, H, s); }
+  const extra = Math.round(s * 2.3);
 
   const head = $("#xmHead"); head.innerHTML = "";
   const t = document.createElement("span"); t.className = "t"; t.textContent = CONFIG.title.replace(/\n/g, " "); head.append(t);
   if (CONFIG.titleScript) { const sc = document.createElement("span"); sc.className = "script"; sc.textContent = CONFIG.titleScript; head.append(sc); }
+  const cnt = document.createElement("div"); cnt.className = "count";
+  cnt.innerHTML = `🎄 <b></b> / ${want} 장 걸렸어요`; cnt.querySelector("b").textContent = n; head.append(cnt);
+  const bar = document.createElement("div"); bar.className = "bar2"; bar.innerHTML = "<i></i>";
+  bar.firstChild.style.width = Math.min(100, (n / want) * 100) + "%"; head.append(bar);
 
-  const tree = $("#xmTree"); tree.innerHTML = "";
-  tree.style.width = treeW + "px"; tree.style.height = treeH + trunkH + "px";
-  const bg = document.createElement("div"); bg.className = "xm-bg"; bg.style.bottom = trunkH + "px"; tree.append(bg);
-  const trunk = document.createElement("div"); trunk.className = "xm-trunk";
-  Object.assign(trunk.style, { top: treeH - 2 + "px", width: Math.round(s * 0.7) + "px", height: trunkH + 2 + "px" });
-  tree.append(trunk);
+  const tree = $("#xmTree"); tree.innerHTML = treeSvg(W, H, lay.sh, s, extra);
+  tree.style.width = W + "px"; tree.style.height = H + extra + "px";
   const star = document.createElement("div"); star.className = "xm-star"; star.textContent = "★";
-  Object.assign(star.style, { top: Math.round(s * 0.1) + "px", fontSize: Math.round(s * 1.05) + "px" });
+  Object.assign(star.style, { top: lay.sh.top0 + "px", fontSize: Math.round(s * 1.5) + "px" });
   tree.append(star);
 
   // 반짝이는 전구
-  const lightColors = ["#ffd36b", "#ff6b6b", "#fff3cf", "#7ee0ff", "#ffd36b"];
-  for (let i = 0; i < k * 8; i++) {
-    const y = 0.14 + Math.random() * 0.84, x = 0.5 + (Math.random() - 0.5) * y * 0.94;
+  const lightColors = ["#ffd36b", "#ff6b6b", "#fff3cf", "#7ee0ff", "#ffd36b", "#ff9de2"], lr = seeded(5);
+  for (let i = 0, L = Math.round(H / 9); i < L; i++) {
+    const y = lay.sh.top0 + s * 0.6 + lr() * (H - lay.sh.top0 - s * 0.6), hw = lay.sh.half(y) * 0.95;
+    if (hw <= 0) continue;
     const d = document.createElement("span"); d.className = "xm-light";
     const c = lightColors[i % lightColors.length];
-    Object.assign(d.style, { left: x * treeW + "px", top: y * treeH + "px", background: c, boxShadow: `0 0 8px ${c}, 0 0 14px ${c}`,
-      animationDelay: (-Math.random() * 1.8) + "s", animationDuration: (1.2 + Math.random() * 1.6) + "s" });
+    Object.assign(d.style, { left: W / 2 + (lr() * 2 - 1) * hw + "px", top: y + "px", background: c, boxShadow: `0 0 8px ${c}, 0 0 14px ${c}`,
+      animationDelay: (-lr() * 1.8) + "s", animationDuration: (1.2 + lr() * 1.6) + "s" });
     tree.append(d);
   }
 
-  // 오너먼트(사진) 줄
-  const rows = document.createElement("div"); rows.className = "xm-rows";
-  Object.assign(rows.style, { paddingTop: top + "px", gap: gap + "px" });
-  tree.append(rows);
-  const shownList = n > cap ? files.slice(0, cap) : files;
-  XM.files = files; XM.cursor = shownList.length % Math.max(n, 1); XM.slots = [];
-  const prevShown = XM.shown; XM.shown = new Set(shownList.map((f) => f.path));
-  let idx = 0, delay = 0;
-  for (let r = 0; r < k; r++) {
-    const row = document.createElement("div"); row.className = "xm-row"; row.style.gap = gap + "px";
-    for (let c = 0; c <= r; c++, idx++) {
-      const b = document.createElement("button"); b.className = "orn";
-      Object.assign(b.style, { width: s + "px", height: s + "px" });
-      const f = shownList[idx];
-      if (f) {
-        b.innerHTML = `<img alt="" decoding="async">`; b.querySelector("img").src = f.url; b.querySelector("img").alt = f.name;
-        b.dataset.path = f.path;
-        b.onclick = () => openLb(XM.files, XM.files.findIndex((x) => x.path === b.dataset.path));
-        const isNew = !prevShown.has(f.path);
-        if (!reduceMotion && (first || isNew)) { b.classList.add("hang"); b.style.animationDelay = (first ? delay : 0) + "ms"; delay += 110; }
-        XM.slots.push(b);
-      } else {
-        b.classList.add("deco"); b.tabIndex = -1; b.setAttribute("aria-hidden", "true");
-        b.style.background = `radial-gradient(circle at 35% 30%, #fff8 0, transparent 30%), ${DECO[idx % DECO.length]}`;
-        if (!reduceMotion && first) { b.classList.add("hang"); b.style.animationDelay = delay + "ms"; delay += 60; }
-      }
-      row.append(b);
-    }
-    rows.append(row);
-  }
-  if (!n) {
-    const e = document.createElement("div"); e.className = "xm-empty"; e.textContent = "첫 사진이 걸리기를 기다리고 있어요 ✨";
-    tree.append(e);
-  }
+  // 사진 채우는 순서: 고르게 흩어지도록 칸 순서를 고정된 방식으로 섞어요 (먼저 찍은 사진부터)
+  let order = lay.pts.map((_, i) => i), sr = seeded(2026);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(sr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  order = order.slice(0, want);
+  const used = new Set(order);
+  const chrono = CONFIG.newestFirst ? files.slice().reverse() : files.slice();
+  const bySlot = new Map(); chrono.forEach((f, i) => bySlot.set(order[i], f));
+
+  XM.files = files; XM.cursor = 0; XM.slots = [];
+  const prevShown = XM.shown; XM.shown = new Set(files.map((f) => f.path));
+  let delay = 0;
+  chrono.forEach((f, i) => {
+    const p = lay.pts[order[i]];
+    const b = document.createElement("button"); b.className = "orn";
+    Object.assign(b.style, { width: s + "px", height: s + "px", left: p.x - s / 2 + "px", top: p.y - s / 2 + "px" });
+    b.innerHTML = `<img alt="" decoding="async" loading="lazy">`; b.querySelector("img").src = f.url; b.querySelector("img").alt = f.name;
+    b.dataset.path = f.path;
+    b.onclick = () => openLb(XM.files, XM.files.findIndex((x) => x.path === b.dataset.path));
+    const isNew = !prevShown.has(f.path);
+    if (!reduceMotion && (first || isNew)) { b.classList.add("hang"); b.style.animationDelay = (first ? Math.min(delay, 2600) : 0) + "ms"; delay += 90; }
+    XM.slots.push(b);
+    tree.append(b);
+  });
+  lay.pts.forEach((p, i) => {
+    if (bySlot.has(i) || !used.has(i)) return;
+    const b = document.createElement("span"); b.className = "orn slot"; b.setAttribute("aria-hidden", "true");
+    Object.assign(b.style, { width: s + "px", height: s + "px", left: p.x - s / 2 + "px", top: p.y - s / 2 + "px" });
+    tree.append(b);
+  });
   // 새 사진은 먼저 크게 보여 주기
-  if (!first) files.forEach((f) => { if (fresh.has(f.path) && !XM.queue.includes(f.path) && !XM.spotted?.has(f.path)) XM.queue.push(f.path); });
-  return first ? delay : 0;
+  if (!first) files.forEach((f) => { if (fresh.has(f.path) && !XM.queue.includes(f.path) && !XM.spotted.has(f.path)) XM.queue.push(f.path); });
+  return first ? Math.min(delay, 2600) : 0;
 }
 
 function spotlight() {
@@ -651,21 +737,31 @@ function spotlight() {
     slot = XM.slots[Math.floor(Math.random() * XM.slots.length)];
     setSlot(slot, XM.files.find((f) => f.path === path));
   }
-  if (!slot) slot = XM.slots[Math.floor(Math.random() * XM.slots.length)];
+  let wait = 0;
+  if (slot) {                              // 새 사진: 그 자리로 스크롤한 뒤 보여 주기
+    const r = slot.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 20) { slot.scrollIntoView({ behavior: "smooth", block: "center" }); wait = 900; }
+  } else {                                 // 아니면 지금 화면에 보이는 사진 중 하나
+    const vis = XM.slots.filter((b) => { const r = b.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 10; });
+    const pool = vis.length ? vis : XM.slots;
+    slot = pool[Math.floor(Math.random() * pool.length)];
+  }
   const f = XM.files.find((x) => x.path === slot.dataset.path);
   if (!f) return;
   XM.spotted.add(f.path);
-  slot.classList.add("glow");
   const sp = $("#xmSpot");
   sp.querySelector("img").src = f.url;
   sp.querySelector("b").textContent = captionOf(f.name) || "✦";
   sp.classList.toggle("new", isNew);
-  sp.classList.add("on");
   clearTimeout(XM.hideTimer);
   XM.hideTimer = setTimeout(() => {
-    sp.classList.remove("on"); slot.classList.remove("glow");
-    if (XM.files.length > XM.slots.length) rotateOne(slot);
-  }, 3600);
+    if (!XM.open) return;
+    slot.classList.add("glow"); sp.classList.add("on");
+    XM.hideTimer = setTimeout(() => hideSpot(slot), 3600);
+  }, wait);
+}
+function hideSpot(slot) {
+  $("#xmSpot").classList.remove("on"); slot.classList.remove("glow");
 }
 
 function setSlot(slot, f) {
