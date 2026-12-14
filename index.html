@@ -266,12 +266,12 @@ const CONFIG = {
   repo: "chungsung",    // 저장소 이름
   branch: "",           // 비워두면 기본 브랜치 사용
   root: "photos",       // 사진을 넣는 최상위 폴더
-  brand: "2026년 연말앨범",                       // 왼쪽 위 이름 (브라우저 탭 제목)
+  brand: "2026년 천성앨범",                       // 왼쪽 위 이름 (브라우저 탭 제목)
   title: "천성교회 개척대",                       // 가운데 큰 제목
   titleScript: "Memories",                       // 큰 제목 아래 필기체 글씨 (비우면 없음)
   rootName: "전체 사진",                          // 폴더 목록 맨 위 이름
-  eyebrow: "Year-End Party · 2026",              // 제목 위 작은 글씨
-  subtitle: "올해의 마지막 밤, 함께 웃었던 순간들",   // 제목 아래 문구
+  eyebrow: "",                                   // 제목 위 작은 글씨 (비우면 없음)
+  subtitle: "2026년을 개척대와 함께 Memories",     // 제목 아래 문구
   footer: "✦ Happy New Year 2027 ✦",             // 맨 아래 문구
   newestFirst: true,    // 최신 사진(이름 뒤쪽)을 먼저 보여 주기
   snow: true,           // 눈 내리는 효과
@@ -485,6 +485,7 @@ if (CONFIG.titleScript) {
   $("#heroTitle").append(s);
 }
 $("#eyebrow").textContent = CONFIG.eyebrow || "";
+$("#eyebrow").hidden = !CONFIG.eyebrow;
 $("#heroSub").textContent = CONFIG.subtitle || "";
 $("#footer").textContent = CONFIG.footer || "";
 $("#title").onclick = () => { if (ROOT) go(ROOT); };
